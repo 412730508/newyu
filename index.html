@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育圃抽籤</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎪 育圃抽籤</h1>
+        
+        <!-- 下拉式控制選單 -->
+        <div class="dropdown-menu" id="dropdownMenu">
+            <button class="dropdown-toggle" onclick="toggleDropdown()">
+                ⚙️ 設定選項 <span class="dropdown-arrow">▼</span>
+            </button>
+            
+            <div class="dropdown-content" id="dropdownContent">
+                <div class="upload-section">
+                    <label for="fileInput" class="upload-btn">
+                        📂 選擇學生名單
+                    </label>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+                    <span id="fileName"></span>
+                </div>
+                
+                <div class="grade-filter">
+                    <label>參與年級</label>
+                    <div class="grade-checkboxes" id="gradeCheckboxes">
+                        <!-- 動態生成年級選項 -->
+                    </div>
+                </div>
+                
+                <div class="card-back-section">
+                    <label for="cardBackSelect">卡背樣式</label>
+                    <select id="cardBackSelect" class="card-back-select">
+                        <option value="default">騎馬</option>
+                        <option value="yupu">育圃</option>
+                    </select>
+                </div>
+                
+                <div class="draw-count-section">
+                    <label for="drawCount">抽取人數</label>
+                    <select id="drawCount" class="draw-count-select">
+                        <option value="1">1人</option>
+                        <option value="2">2人</option>
+                        <option value="3">3人</option>
+                        <option value="4">4人</option>
+                        <option value="5">5人</option>
+                    </select>
+                </div>
+                
+                <div class="repeat-section">
+                    <input type="checkbox" id="allowRepeat" />
+                    <label for="allowRepeat">允許重複</label>
+                </div>
+                
+                <div class="menu-actions">
+                    <button id="resetBtn" class="reset-btn">
+                        🔄 重新開始
+                    </button>
+                    <button onclick="openHistoryWindow()" class="history-btn">
+                        📋 查看紀錄
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 抽籤按鈕獨立區域 -->
+        <div class="draw-section">
+            <button id="drawBtn" class="draw-btn-main" disabled>
+                🎯 開始抽籤
+            </button>
+        </div>
+        
+        <!-- 主要內容區域 -->
+        <div class="main-content">
+            <!-- 左側穆熙影片區域 -->
+            <div class="muxi-video-area">
+                <div class="muxi-video-container" id="muxiVideoContainer">
+                    <div class="muxi-video-thumbnail" onclick="toggleMuxiVideo()">
+                        <div class="play-icon">▶</div>
+                        <span class="muxi-label">穆熙</span>
+                    </div>
+                    <video id="muxiVideo" class="muxi-video" muted loop>
+                        <source src="8fa01afa-507d-44bb-9bbe-bcb03d0bebe6.mp4" type="video/mp4">
+                        您的瀏覽器不支援影片播放。
+                    </video>
+                </div>
+            </div>
+            
+            <div id="cardContainer" class="card-container"></div>
+            <div id="drawnContainer" class="drawn-container"></div>
+        </div>
+    </div>
+    
+    <!-- 跳舞影片彈窗 -->
+    <div id="danceVideoModal" class="video-modal" onclick="closeDanceVideo()">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+            <button class="video-close-btn" onclick="closeDanceVideo()">✕</button>
+            <video id="danceVideo" muted autoplay loop>
+                <source src="三個小朋友跳舞.mp4" type="video/mp4">
+                您的瀏覽器不支援影片播放。
+            </video>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>

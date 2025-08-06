@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽籤紀錄 - 育圃抽籤</title>
+    <link rel="stylesheet" href="history.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 育圃抽籤紀錄</h1>
+            <button onclick="window.close()" class="close-btn">✕ 關閉</button>
+        </div>
+        
+        <div class="history-content">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalDraws">0</span>
+                    <span class="stat-label">總抽籤次數</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalStudents">0</span>
+                    <span class="stat-label">抽中人數</span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button onclick="clearHistory()" class="clear-btn">🗑️ 清空紀錄</button>
+                <button onclick="exportHistory()" class="export-btn">📤 匯出紀錄</button>
+            </div>
+            
+            <div class="history-list" id="historyList">
+                <!-- 紀錄將在這裡動態生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="history.js"></script>
+</body>
+</html>
